@@ -1,0 +1,53 @@
+body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font-family:system-ui,sans-serif;background:#eef2ff;color:#1c2450}
+h1{margin:8px}
+.board{display:grid;grid-template-columns:repeat(3,18vmin);gap:2vmin;justify-content:center}
+input{position:absolute;opacity:0;pointer-events:none}
+.c{height:18vmin;position:relative;border-radius:12px;background:#fff;font:bold 12vmin/18vmin system-ui}
+label{position:absolute;inset:0;cursor:pointer}
+.o{display:none}
+.msg{grid-column:1/-1;font-size:1.4rem;margin:8px}
+.msg::after{content:"X's turn"}
+button{grid-column:1/-1;font-size:1.1rem;padding:10px;border-radius:8px}
+
+/* O's turn */
+.board:has(>input:nth-child(odd of :checked):nth-last-child(1 of :checked)){
+  .x{display:none}
+  .o{display:block}
+  .msg::after{content:"O's turn"}
+}
+
+/* Show X and O */
+.board:has(#x1:checked) .c1::after,.board:has(#x2:checked) .c2::after,.board:has(#x3:checked) .c3::after,
+.board:has(#x4:checked) .c4::after,.board:has(#x5:checked) .c5::after,.board:has(#x6:checked) .c6::after,
+.board:has(#x7:checked) .c7::after,.board:has(#x8:checked) .c8::after,.board:has(#x9:checked) .c9::after{content:"X";color:#e0435a}
+.board:has(#o1:checked) .c1::after,.board:has(#o2:checked) .c2::after,.board:has(#o3:checked) .c3::after,
+.board:has(#o4:checked) .c4::after,.board:has(#o5:checked) .c5::after,.board:has(#o6:checked) .c6::after,
+.board:has(#o7:checked) .c7::after,.board:has(#o8:checked) .c8::after,.board:has(#o9:checked) .c9::after{content:"O";color:#1597a8}
+
+/* Lock filled boxes */
+.board:has(:is(#x1,#o1):checked) .c1 label,.board:has(:is(#x2,#o2):checked) .c2 label,.board:has(:is(#x3,#o3):checked) .c3 label,
+.board:has(:is(#x4,#o4):checked) .c4 label,.board:has(:is(#x5,#o5):checked) .c5 label,.board:has(:is(#x6,#o6):checked) .c6 label,
+.board:has(:is(#x7,#o7):checked) .c7 label,.board:has(:is(#x8,#o8):checked) .c8 label,.board:has(:is(#x9,#o9):checked) .c9 label{display:none}
+
+/* Draw */
+.board:has(>input:nth-child(9 of :checked)) .msg::after{content:"It's a draw!"}
+
+/* X wins */
+.board:has(#x1:checked):has(#x2:checked):has(#x3:checked){.msg::after{content:"X wins!"} label{display:none} .c1,.c2,.c3{background:#ffd54a}}
+.board:has(#x4:checked):has(#x5:checked):has(#x6:checked){.msg::after{content:"X wins!"} label{display:none} .c4,.c5,.c6{background:#ffd54a}}
+.board:has(#x7:checked):has(#x8:checked):has(#x9:checked){.msg::after{content:"X wins!"} label{display:none} .c7,.c8,.c9{background:#ffd54a}}
+.board:has(#x1:checked):has(#x4:checked):has(#x7:checked){.msg::after{content:"X wins!"} label{display:none} .c1,.c4,.c7{background:#ffd54a}}
+.board:has(#x2:checked):has(#x5:checked):has(#x8:checked){.msg::after{content:"X wins!"} label{display:none} .c2,.c5,.c8{background:#ffd54a}}
+.board:has(#x3:checked):has(#x6:checked):has(#x9:checked){.msg::after{content:"X wins!"} label{display:none} .c3,.c6,.c9{background:#ffd54a}}
+.board:has(#x1:checked):has(#x5:checked):has(#x9:checked){.msg::after{content:"X wins!"} label{display:none} .c1,.c5,.c9{background:#ffd54a}}
+.board:has(#x3:checked):has(#x5:checked):has(#x7:checked){.msg::after{content:"X wins!"} label{display:none} .c3,.c5,.c7{background:#ffd54a}}
+
+/* O wins */
+.board:has(#o1:checked):has(#o2:checked):has(#o3:checked){.msg::after{content:"O wins!"} label{display:none} .c1,.c2,.c3{background:#ffd54a}}
+.board:has(#o4:checked):has(#o5:checked):has(#o6:checked){.msg::after{content:"O wins!"} label{display:none} .c4,.c5,.c6{background:#ffd54a}}
+.board:has(#o7:checked):has(#o8:checked):has(#o9:checked){.msg::after{content:"O wins!"} label{display:none} .c7,.c8,.c9{background:#ffd54a}}
+.board:has(#o1:checked):has(#o4:checked):has(#o7:checked){.msg::after{content:"O wins!"} label{display:none} .c1,.c4,.c7{background:#ffd54a}}
+.board:has(#o2:checked):has(#o5:checked):has(#o8:checked){.msg::after{content:"O wins!"} label{display:none} .c2,.c5,.c8{background:#ffd54a}}
+.board:has(#o3:checked):has(#o6:checked):has(#o9:checked){.msg::after{content:"O wins!"} label{display:none} .c3,.c6,.c9{background:#ffd54a}}
+.board:has(#o1:checked):has(#o5:checked):has(#o9:checked){.msg::after{content:"O wins!"} label{display:none} .c1,.c5,.c9{background:#ffd54a}}
+.board:has(#o3:checked):has(#o5:checked):has(#o7:checked){.msg::after{content:"O wins!"} label{display:none} .c3,.c5,.c7{background:#ffd54a}}
